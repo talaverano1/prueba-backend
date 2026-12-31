@@ -1,4 +1,29 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Delete, Get, Patch, Post } from '@nestjs/common';
 
 @Controller('usuario')
-export class UsuarioController {}
+export class UsuarioController {
+    @Post("/Usuario")
+    createUsuario(){
+
+    }
+
+    @Patch()
+    updateUsuario(){
+
+    }
+
+    @Get("/")
+    getUsuario(){
+
+    }
+
+    @Get("/:id")
+    getUsuarioById(){
+
+    }
+
+    @Delete()
+    deleteUsuario(){
+
+    }
+}

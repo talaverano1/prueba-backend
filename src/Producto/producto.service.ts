@@ -1,4 +1,24 @@
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
-export class ProductoService {}
+export class ProductoService {
+    createProducto(){
+
+    }
+
+    updateProducto(){
+
+    }
+
+    getProducto(){
+
+    }
+
+    getProductoById(){
+
+    }
+
+    deleteProducto(){
+
+    }
+}
