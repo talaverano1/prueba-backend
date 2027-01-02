@@ -1,6 +1,7 @@
-import { Body, Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
 import  {UsuarioService} from "./usuario.service"
-import { Usuario as UsuarioDTO} from './dto/create-usuario-dto';
+import { Usuario as CreateUsuarioDTO} from './dto/create-usuario-dto';
+import { Usuario as UpdateUsuarioDTO } from './dto/update-usuario-dto';
 import { Usuario } from './usuario.service';
 
 @Controller('/usuario')
@@ -8,13 +9,13 @@ export class UsuarioController {
     constructor (private usuarioService: UsuarioService){}
 
     @Post()
-    createUsuario(@Body() usuario:UsuarioDTO){
+    createUsuario(@Body() usuario:CreateUsuarioDTO){
         return this.usuarioService.createUsuario(usuario)
     }
 
-    @Patch()
-    updateUsuario(){
-        return this.usuarioService.updateUsuario()
+    @Patch("/:id")
+    updateUsuario(@Param("id", ParseIntPipe) id:number, @Body() usuario:UpdateUsuarioDTO){
+        return this.usuarioService.updateUsuario(id, usuario)
     }
 
     @Get("/")
@@ -23,12 +24,12 @@ export class UsuarioController {
     }
 
     @Get("/:id")
-    getUsuarioById(){
-        return this.usuarioService.getUsuarioById()
+    getUsuarioById(@Param("id", ParseIntPipe) id:number){
+        return this.usuarioService.getUsuarioById(id)
     }
 
-    @Delete()
-    deleteUsuario(){
-        return this.usuarioService.deleteUsuario()
+    @Delete("/:id")
+    deleteUsuario(@Param("id", ParseIntPipe) id:number){
+        return this.usuarioService.deleteUsuario(id)
     }
 }
