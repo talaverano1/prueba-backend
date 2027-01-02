@@ -1,4 +1,8 @@
 export class Usuario{
-    nombre:string
-    password:string
+    disponible:boolean
+    fechaNacimiento:Date
+    dni:string
+    nombreCompleto:string
+    sexo:string
+    estadoCivil:string
 }

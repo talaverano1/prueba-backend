@@ -1,29 +1,34 @@
-import { Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import  {UsuarioService} from "./usuario.service"
+import { Usuario as UsuarioDTO} from './dto/create-usuario-dto';
+import { Usuario } from './usuario.service';
 
-@Controller('usuario')
+@Controller('/usuario')
 export class UsuarioController {
-    @Post("/Usuario")
-    createUsuario(){
+    constructor (private usuarioService: UsuarioService){}
 
+    @Post()
+    createUsuario(@Body() usuario:UsuarioDTO){
+        return this.usuarioService.createUsuario(usuario)
     }
 
     @Patch()
     updateUsuario(){
-
+        return this.usuarioService.updateUsuario()
     }
 
     @Get("/")
-    getUsuario(){
-
+    getUsuarios(){
+        return this.usuarioService.getUsuarios()
     }
 
     @Get("/:id")
     getUsuarioById(){
-
+        return this.usuarioService.getUsuarioById()
     }
 
     @Delete()
     deleteUsuario(){
-
+        return this.usuarioService.deleteUsuario()
     }
 }
